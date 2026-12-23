@@ -2,13 +2,19 @@ name: Hello
 on: [push, workflow_dispatch]
 
 jobs:
-  hello:
+  lint:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v7
-      - name: Print context
+      - name: chay 3 lenh
         run: |
-          echo "Repo:   $GITHUB_REPOSITORY"
-          echo "Commit: $GITHUB_SHA"
-      - name: List files
-        run: ls -la
+          date
+          sleep 10
+          date
+  test:
+    run-on: ubuntu-latest
+    steps:
+      - name: chay 3 lenh luon
+        run: |
+          date
+          sleep 10
+          date
