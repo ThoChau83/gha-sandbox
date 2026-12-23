@@ -1,0 +1,13 @@
+name: Hello
+on: [push, workflow_dispatch]
+
+jobs:
+  hello:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Print context
+        run: |
+          echo "Repo:   $GITHUB_REPOSITORY"
+          echo "Commit: $GITHUB_SHA"
+      - name: List files
+        run: ls -la
