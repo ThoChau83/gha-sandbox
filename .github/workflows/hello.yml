@@ -11,6 +11,7 @@ jobs:
           sleep 10
           date
   test:
+    needs: lint
     runs-on: ubuntu-latest
     steps:
       - name: chay 3 lenh luon
