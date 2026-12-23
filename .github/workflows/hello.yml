@@ -3,7 +3,7 @@ on: [push, workflow_dispatch]
 
 jobs:
   lint:
-    run-on: ubuntu-latest
+    runs-on: ubuntu-latest
     steps:
       - name: chay 3 lenh
         run: |
@@ -11,7 +11,7 @@ jobs:
           sleep 10
           date
   test:
-    run-on: ubuntu-latest
+    runs-on: ubuntu-latest
     steps:
       - name: chay 3 lenh luon
         run: |
