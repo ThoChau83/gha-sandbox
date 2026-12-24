@@ -2,20 +2,11 @@ name: Hello
 on: [push, workflow_dispatch]
 
 jobs:
-  lint:
+  secret-demo:
     runs-on: ubuntu-latest
+    env:
+      TOKEN: ${{ secrets.DEMO_TOKEN }}
     steps:
-      - name: chay 3 lenh
-        run: |
-          date
-          sleep 10
-          date
-  test:
-    needs: lint
-    runs-on: ubuntu-latest
-    steps:
-      - name: chay 3 lenh luon
-        run: |
-          date
-          sleep 10
-          date
+      - run: |
+          echo "Do dai: ${#TOKEN}"
+          echo "Gia tri: $TOKEN"
