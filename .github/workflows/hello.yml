@@ -2,11 +2,19 @@ name: Hello
 on: [push, workflow_dispatch]
 
 jobs:
-  secret-demo:
+  build:
     runs-on: ubuntu-latest
-    env:
-      TOKEN: ${{ secrets.DEMO_TOKEN }}
     steps:
-      - run: |
-          echo "Do dai: ${#TOKEN}"
-          echo "Gia tri: $TOKEN"
+      - run: echo "phien ban 1" > app.jar
+      - uses: actions/upload-artifact@v7
+        with:
+          name: app
+          path: app.jar
+  deploy:
+    runs-on: ubuntu-latest
+    needs: build
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          name: app
+      - run: cat app.jar
